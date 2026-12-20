@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5005/booker-batch-db
+    url: jdbc:postgresql://localhost:5005/augenblick-batch-db
     username: admin
     password: password
   jpa:
