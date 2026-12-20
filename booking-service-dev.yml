@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://localhost:5004/booker-booking-db
+    url: jdbc:postgresql://localhost:5004/augenblick-booking-db
     username: admin
     password: password
   jpa:
