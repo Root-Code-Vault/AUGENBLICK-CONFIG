@@ -3,7 +3,7 @@ server:
 
 spring:
   datasource:
-    url: jdbc:postgresql://booker-booking-db:5432/booker-booking-db
+    url: jdbc:postgresql://augenblick-booking-db:5432/augenblick-booking-db
     username: ${DB_USERNAME:admin}
     password: ${DB_PASSWORD:password}
   jpa:
@@ -13,14 +13,14 @@ spring:
 
   data:
     redis:
-      host: booker-redis-container
+      host: augenblick-redis-container
       port: 6379
       database: 1
 
   kafka:
-    bootstrap-servers: booker-kafka:29092
+    bootstrap-servers: augenblick-kafka:29092
     properties:
-      schema.registry.url: http://booker-schema-registry:8081
+      schema.registry.url: http://augenblick-schema-registry:8081
     consumer:
       group-id: booking-service-prod
       auto-offset-reset: earliest
@@ -28,12 +28,12 @@ spring:
       value-deserializer: io.confluent.kafka.serializers.KafkaAvroDeserializer
       properties:
         specific.avro.reader: "true"
-        schema.registry.url: http://booker-schema-registry:8081
+        schema.registry.url: http://augenblick-schema-registry:8081
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: io.confluent.kafka.serializers.KafkaAvroSerializer
       properties:
-        schema.registry.url: http://booker-schema-registry:8081
+        schema.registry.url: http://augenblick-schema-registry:8081
 
 eureka:
   client:
